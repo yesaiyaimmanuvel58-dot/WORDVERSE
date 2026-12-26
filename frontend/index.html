@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#080914">
+    <title>WORDVERSE | The Ultimate Word Challenge</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <header class="navbar">
+        <a href="#home" class="logo">
+            <span class="logo-icon">W</span>
+            <span>WORD<span class="gradient-text">VERSE</span></span>
+        </a>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#features">Features</a>
+            <a href="#leaderboard">Leaderboard</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="account-actions" id="accountActions">
+            <button class="secondary-button" onclick="openAuth('login')">Login</button>
+            <button class="nav-button" onclick="openAuth('register')">Sign Up</button>
+        </div>
+
+        <div class="account-actions" id="loggedInActions" hidden>
+            <span id="navUsername"></span>
+            <button class="nav-button" onclick="logoutPlayer()">Logout</button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- HERO SECTION -->
+        <section class="hero" id="home">
+            <div class="hero-content">
+
+                <div class="announcement">
+                    <span class="live-dot"></span>
+                    THE ULTIMATE WORD CHALLENGE
+                </div>
+
+                <h1>
+                    Words are your <span class="gradient-text">weapon.</span><br>
+                    Mind is your <span class="gradient-text">power.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Challenge your vocabulary, test your intelligence and unlock
+                    the power of words. Are you ready to become the ultimate word master?
+                </p>
+
+                <div class="hero-buttons">
+                    <button class="primary-button" onclick="startGame()">
+                        Start Playing <span>→</span>
+                    </button>
+
+                    <a href="#features" class="secondary-button">Explore More</a>
+                </div>
+
+                <div class="hero-stats">
+                    <div>
+                        <h3>03</h3>
+                        <p>Difficulty Levels</p>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div>
+                        <h3>∞</h3>
+                        <p>Word Challenges</p>
+                    </div>
+
+                    <div class="stat-divider"></div>
+
+                    <div>
+                        <h3>100%</h3>
+                        <p>Brain Power</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+
+                <div class="game-card">
+                    <div class="card-top">
+                        <span>WORDVERSE GAME</span>
+                        <span class="card-status">● LIVE</span>
+                    </div>
+
+                    <div class="hangman-art">
+                        <svg viewBox="0 0 300 300" class="hangman-svg">
+                            <g stroke="#a78bfa" stroke-width="6" fill="none"
+                               stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M65 260 H225"/>
+                                <path d="M105 260 V35 H200 V65"/>
+                                <circle cx="200" cy="88" r="24"/>
+                                <path d="M200 112 V190"/>
+                                <path d="M200 132 L160 165"/>
+                                <path d="M200 132 L240 165"/>
+                                <path d="M200 190 L165 240"/>
+                                <path d="M200 190 L235 240"/>
+                            </g>
+                            <circle cx="192" cy="84" r="3" fill="#fff"/>
+                            <circle cx="208" cy="84" r="3" fill="#fff"/>
+                        </svg>
+                    </div>
+
+                    <div class="card-word">
+                        <span>YOUR NEXT CHALLENGE</span>
+                        <div class="word-slots">
+                            <span>W</span>
+                            <span>O</span>
+                            <span></span>
+                            <span>D</span>
+                        </div>
+                    </div>
+
+                    <div class="card-bottom">
+                        <span>✦ THINK SMART</span>
+                        <span>LEVEL 01</span>
+                    </div>
+                </div>
+
+                <div class="floating-letter letter-one">W</div>
+                <div class="floating-letter letter-two">?</div>
+                <div class="floating-letter letter-three">A</div>
+            </div>
+        </section>
+
+        <!-- FEATURES SECTION -->
+        <section class="features" id="features">
+            <div class="section-heading">
+                <span>WHY WORDVERSE?</span>
+                <h2>More Than Just A Game.</h2>
+                <p>Every word brings a new challenge.</p>
+            </div>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3>Smart Challenges</h3>
+                    <p>Test your vocabulary with exciting word guessing challenges.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Multiple Levels</h3>
+                    <p>Start easy and gradually master the hardest challenges.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🏆</div>
+                    <h3>Become A Champion</h3>
+                    <p>Improve your score and prove your word-solving skills.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- LEADERBOARD SECTION -->
+        <section class="leaderboard-section" id="leaderboard">
+
+            <div class="section-heading">
+                <span>THE WORDVERSE CHAMPIONS</span>
+                <h2>Global <span class="gradient-text">Leaderboard.</span></h2>
+                <p>Compete with players. Earn points. Claim your place.</p>
+            </div>
+
+            <div class="leaderboard-container">
+
+                <div class="leaderboard-topbar">
+                    <div>
+                        <h3>🏆 Top Players</h3>
+                        <p>Best players ranked by total score</p>
+                    </div>
+
+                    <button class="secondary-button" id="leaderboardRefresh"
+                            type="button" onclick="loadLeaderboard()">
+                        ↻ Refresh
+                    </button>
+                </div>
+
+                <div id="currentRankDisplay" class="current-rank-display">
+                    Login to see your current rank.
+                </div>
+
+                <div id="leaderboardStatus" class="leaderboard-status"
+                     role="status" aria-live="polite">
+                    Loading leaderboard...
+                </div>
+
+                <div id="leaderboardPodium" class="leaderboard-podium"></div>
+
+                <div class="leaderboard-table-wrapper">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>RANK</th>
+                                <th>PLAYER</th>
+                                <th>TOTAL SCORE</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="leaderboardBody">
+                            <tr>
+                                <td colspan="3">Loading players...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="leaderboard-footer">
+                    Rankings are updated when players complete their games.
+                </p>
+            </div>
+        </section>
+
+        <!-- ABOUT SECTION -->
+        <section class="about" id="about">
+            <span>READY FOR THE CHALLENGE?</span>
+            <h2>Your Next Word Is Waiting.</h2>
+            <button class="primary-button" onclick="startGame()">
+                Enter Wordverse →
+            </button>
+        </section>
+
+        <!-- PLAYER PROFILE -->
+        <section class="player-profile" id="playerProfile" hidden>
+            <div class="section-heading">
+                <span>YOUR ACCOUNT</span>
+                <h2>Player Profile</h2>
+                <p>Welcome to your WORDVERSE journey.</p>
+            </div>
+
+            <div class="profile-card">
+                <h3 id="profileUsername">Player</h3>
+                <p id="profileEmail"></p>
+                <p>Current Score: <strong id="profileScore">0</strong></p>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <a href="#home" class="logo">
+            <span class="logo-icon">W</span>
+            WORD<span class="gradient-text">VERSE</span>
+        </a>
+
+        <p>© 2026 WORDVERSE. Think Beyond Words.</p>
+    </footer>
+
+    <!-- AUTHENTICATION POPUP -->
+    <div class="auth-overlay" id="authOverlay" hidden>
+        <div class="auth-card">
+
+            <button class="auth-close" onclick="closeAuth()" aria-label="Close">
+                ×
+            </button>
+
+            <div class="auth-logo">W</div>
+
+            <h2 id="authTitle">Welcome Back</h2>
+            <p id="authSubtitle">Login to continue your journey.</p>
+
+            <form id="authForm">
+
+                <div class="auth-field" id="usernameField" hidden>
+                    <label for="authUsername">Username</label>
+                    <input id="authUsername" type="text"
+                           placeholder="Choose a username"
+                           minlength="3" maxlength="20"
+                           autocomplete="username">
+                </div>
+
+                <div class="auth-field">
+                    <label for="authEmail">Email Address</label>
+                    <input id="authEmail" type="email"
+                           placeholder="Enter your email"
+                           required autocomplete="email">
+                </div>
+
+                <div class="auth-field">
+                    <label for="authPassword">Password</label>
+                    <input id="authPassword" type="password"
+                           placeholder="Enter your password"
+                           required minlength="8"
+                           autocomplete="current-password">
+                </div>
+
+                <p class="auth-message" id="authMessage" role="alert"></p>
+
+                <button class="primary-button auth-submit"
+                        id="authSubmit" type="submit">
+                    Login →
+                </button>
+            </form>
+
+            <p class="auth-switch" id="authSwitch">
+                Don't have an account?
+                <button type="button" onclick="openAuth('register')">
+                    Sign Up
+                </button>
+            </p>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
