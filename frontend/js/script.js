@@ -4,7 +4,8 @@
    AUTH + GAME + STATS + PROGRESS + LEADERBOARD
 ========================================== */
 
-const API_URL = "http://127.0.0.1:5000";
+// PRODUCTION BACKEND - RENDER
+const API_URL = "https://wordverse-p4fo.onrender.com";
 
 let authToken = localStorage.getItem("wordverse_token");
 let currentPlayer = null;
@@ -761,8 +762,6 @@ async function loadLeaderboard() {
             ? data.leaderboard
             : [];
 
-        // Current player rank
-
         if (rankMessage) {
             if (currentPlayer && data.current_player_rank != null) {
                 rankMessage.innerHTML = `
@@ -778,8 +777,6 @@ async function loadLeaderboard() {
                 rankMessage.textContent = "Login to view your personal ranking.";
             }
         }
-
-        // Top three podium
 
         const podiumPlayers = [
             {player: players[1], position: "second", medal: "🥈"},
@@ -804,8 +801,6 @@ async function loadLeaderboard() {
 
         podium.innerHTML = podiumHTML ||
             `<p class="leaderboard-loading">No players found yet.</p>`;
-
-        // Ranking table
 
         if (!players.length) {
             rows.innerHTML = `
@@ -888,8 +883,6 @@ async function saveGameResult(won, points) {
         if (!response.ok) {
             throw new Error(data.message || "Could not save game result.");
         }
-
-        // Update profile without triggering duplicate leaderboard requests.
 
         updateAuthUI(data.player, false);
 
